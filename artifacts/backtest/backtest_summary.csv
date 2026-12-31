@@ -1,0 +1,6 @@
+,Cumulative Return,Ann. Return,Ann. Vol,Sharpe,Sortino,Max Drawdown,Avg Weekly Turnover
+mmoe_return_only,+53.75%,+15.53%,13.05%,1.173,1.705,-13.92%,55.5%
+mmoe_ret_vol,+51.67%,+15.00%,12.82%,1.156,1.676,-13.58%,57.0%
+mmoe_full_multi_obj,+51.45%,+14.94%,12.79%,1.155,1.676,-13.53%,58.0%
+equal_weight_1_N,+47.83%,+14.01%,12.10%,1.146,1.648,-13.66%,0.0%
+SPY_buy_and_hold,+61.06%,+17.34%,15.40%,1.117,1.676,-16.88%,0.0%

@@ -1,0 +1,51 @@
+seed: 42
+
+data:
+  processed_path: "data/processed/sector_etfs_weekly_features.parquet"
+  num_tickers: 11
+  num_months: 12
+  feature_cols:
+    - "log_ret_5d"
+    - "log_ret_21d"
+    - "log_ret_63d"
+    - "vol_5d"
+    - "vol_21d"
+    - "dist_ema_21d"
+    - "dist_ema_63d"
+    - "rel_range"
+    - "vol_zscore"
+    - "rsi_14"
+    - "cs_rank_ret_21d"
+    - "cs_rank_vol_21d"
+    - "spy_ret_5d"
+    - "spy_ret_21d"
+    - "vix_chg_5d"
+    - "vix_z_63d"
+    - "yield_curve_spread"
+    - "us10y_chg_5d"
+  target_cols:
+    - "target_excess_ret"
+    - "target_fwd_vol"
+    - "target_tail_risk"
+
+architecture:
+  ticker_embed_dim: 4
+  month_embed_dim: 4
+  num_experts: 6
+  expert_hidden_dim: 64
+  expert_out_dim: 32
+  tower_hidden_dim: 16
+  dropout: 0.3
+
+training:
+  batch_size: 128
+  epochs: 40
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-3
+  early_stopping_patience: 8
+  # Initial joint loss weights (return, vol, tail_risk)
+  loss_weights:
+    ret: 1.0
+    vol: 1.0
+    tail: 0.5
+  artifacts_dir: "artifacts"

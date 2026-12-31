@@ -1,0 +1,18 @@
+features:
+  return_windows: [5, 21, 63]          # 1w, 1m, 1q log returns
+  vol_windows: [5, 21]                 # 1w, 1m realized volatility
+  ema_windows: [21, 63]                # Log distance to 1m and 1q EMA
+  volume_z_window: 21                  # Rolling z-score of log volume
+  rsi_window: 14                       # Bounded oscillator [0, 1]
+
+targets:
+  forward_days: 5                      # 1 trading week ahead (Friday -> next Friday)
+  tail_drawdown_threshold: -0.03       # Binary tail-risk: intra-week drop <= -3%
+
+split:
+  train_end: "2020-12-31"
+  val_end: "2023-12-31"
+
+output:
+  processed_dir: "data/processed"
+  weekly_file: "sector_etfs_weekly_features.parquet"

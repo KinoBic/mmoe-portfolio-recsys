@@ -1,0 +1,33 @@
+project:
+  name: "mmoe-sp500-sector-allocator"
+  universe_type: "sp500_sector_etfs"
+
+data:
+  start_date: "2010-01-01"
+  end_date: "2026-12-29"
+  interval: "1d"
+  auto_adjust: true
+
+  assets:
+    XLK: "Technology"
+    XLF: "Financials"
+    XLV: "Health Care"
+    XLE: "Energy"
+    XLI: "Industrials"
+    XLC: "Communication Services"
+    XLY: "Consumer Discretionary"
+    XLU: "Utilities"
+    XLP: "Consumer Staples"
+    XLRE: "Real Estate"
+    XLB: "Materials"
+
+  benchmark: "SPY"
+  macro_tickers:
+    "^VIX": "vix"            # Implied volatility regime
+    "^TNX": "us10y_yield"    # 10-Year Treasury yield (%)
+    "^IRX": "us3m_yield"     # 13-Week T-Bill yield (risk-free proxy, %)
+
+  output:
+    raw_dir: "data/raw"
+    assets_file: "sector_etfs_daily.parquet"
+    macro_file: "macro_daily.parquet"
